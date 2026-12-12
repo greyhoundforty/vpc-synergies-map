@@ -17,7 +17,7 @@
     "differentiators": [
       "Fully software-defined: subnets, routing, ACLs, and security groups managed via API/CLI/Terraform",
       "Multi-zone architecture for high availability within a single region",
-      "Supports both x86 and IBM Z (s390x) compute resources in the same VPC",
+      "Virtual servers run on x86. IBM Cloud LinuxONE (s390x) virtual servers and dedicated hosts are deprecated: new provisioning ended 28 February 2026 and service ends 20 February 2027",
       "IBM FS Cloud ready — meets Financial Services regulated workload requirements"
     ],
     "competitors": ["AWS VPC", "Azure Virtual Network", "GCP VPC"]
@@ -30,7 +30,7 @@
     "hub": false,
     "status": "ga",
     "os": ["linux", "windows"],
-    "docsUrl": "https://cloud.ibm.com/docs/vpc?topic=vpc-about-vsi",
+    "docsUrl": "https://cloud.ibm.com/docs/vpc?topic=vpc-about-advanced-virtual-servers",
     "desc": "IBM Cloud Virtual Server Instances (VSI) for VPC are on-demand compute instances provisioned inside your VPC. Choose from Balanced, Compute, Memory, GPU, Confidential Computing, and High-Frequency profile families. Each instance inherits VPC-wide networking — security groups, subnets, and routing — with no additional configuration. Network throughput scales up to 80 Gbps, and instances can be stopped, started, resized, or imaged without leaving the VPC boundary.",
     "value": "Provision right-sized, high-throughput compute in seconds inside a secure, isolated VPC — no pod boundaries, no shared-tenancy risk.",
     "questions": [
@@ -104,7 +104,7 @@
     "plays": [1],
     "hub": false,
     "status": "ga",
-    "docsUrl": "https://cloud.ibm.com/docs/vpc?topic=vpc-dedicated-hosts-instances",
+    "docsUrl": "https://cloud.ibm.com/docs/vpc?topic=vpc-creating-dedicated-hosts-instances",
     "desc": "IBM Cloud Dedicated Hosts for VPC allocate a physical server to a single account within a VPC. VSIs are then pinned to that host, giving you guaranteed single-tenant placement, visibility into socket and core counts, and the ability to optimize license costs for software metered per socket or core. Dedicated hosts are created in dedicated groups and billed per-host-hour. They integrate natively with VPC networking — no extra configuration needed.",
     "value": "Cut per-socket or per-core software license costs and meet strict data-isolation requirements by placing workloads on dedicated hardware that is still fully managed by the VPC control plane.",
     "questions": [
@@ -269,8 +269,8 @@
     "hub": false,
     "status": "ga",
     "docsUrl": "https://cloud.ibm.com/docs/vpc?topic=vpc-fip-about",
-    "desc": "A Floating IP is a publicly routable IPv4 address allocated from IBM's pool and attached to a Virtual Network Interface on a VSI or other resource, making it reachable from the Internet. Floating IPs are independent of the instance lifecycle — they can be detached and reassigned to another instance in seconds, enabling rapid failover without DNS propagation delays. IP-spoofing protection at the VNI level prevents misuse.",
-    "value": "Assign a portable public IP to any instance for direct Internet reachability — reassignable in seconds for fast failover without DNS changes.",
+    "desc": "A Floating IP is a publicly routable IPv4 address allocated from IBM's pool and attached to a Virtual Network Interface on a VSI or other resource, making it reachable from the Internet. A floating IP stays in the account when its instance is deleted and can be associated with another instance in the same zone without changing the public address. An unattached floating IP remains billable until it is released.",
+    "value": "Assign a portable public IP to any instance for direct Internet reachability — re-associable with another instance in the same zone without changing the address.",
     "questions": [
       "Do any of your instances need direct inbound Internet access (e.g., jump servers, public APIs)?",
       "How do you handle failover for public-facing instances today — DNS TTL, load balancer, or manual re-IP?",
@@ -278,9 +278,7 @@
     ],
     "differentiators": [
       "Lifecycle-independent: detach and re-attach to any instance without changing the public IP",
-      "Reassignment takes seconds — faster failover than DNS TTL-based approaches",
-      "IP-spoofing protection at the VNI level is enforced automatically",
-      "No charge for reserved but unattached Floating IP (unlike AWS Elastic IPs)"
+      "Same-zone re-association: move a floating IP to another instance in the same zone without changing the public address"
     ],
     "competitors": ["AWS Elastic IP", "Azure Public IP Address", "GCP External IP Addresses"]
   },
@@ -315,8 +313,8 @@
     "hub": false,
     "status": "ga",
     "docsUrl": "https://cloud.ibm.com/docs/vpc?topic=vpc-load-balancers-about",
-    "desc": "The IBM Cloud Application Load Balancer (ALB) operates at Layer 7 (HTTP/HTTPS) and supports URL-based routing, host-based routing, SSL/TLS termination, and session persistence. It can front VSIs, bare-metal servers, and even PowerVS instances, making it one of the few load balancers with cross-infrastructure routing. Up to 15 subnets are supported for zone-spanning high availability. IAM-based access controls govern who can modify listener and pool configuration.",
-    "value": "Route HTTP/HTTPS traffic intelligently across your VPC workloads — content-aware routing, centralized TLS termination, and cross-infrastructure backend support in a single managed service.",
+    "desc": "The IBM Cloud Application Load Balancer (ALB) operates at Layer 7 (HTTP/HTTPS) and supports URL-based routing, host-based routing, SSL/TLS termination, and session persistence. Back ends must be in the same region and VPC as the load balancer. Up to 15 subnets are supported for zone-spanning high availability. IAM-based access controls govern who can modify listener and pool configuration.",
+    "value": "Route HTTP/HTTPS traffic intelligently across your VPC workloads — content-aware routing and centralized TLS termination in a single managed service.",
     "questions": [
       "Do you need to route traffic based on URL path or hostname (e.g., /api vs /static)?",
       "Where does TLS terminate today — at each server or at a centralized proxy?",
@@ -324,7 +322,7 @@
     ],
     "differentiators": [
       "Layer 7 content-based routing: path-based and host-based rules in a single listener",
-      "Cross-infrastructure backends: route to VSIs, bare metal, and PowerVS instances",
+      "Load-balances across back-end servers in the same region and VPC",
       "Centralized TLS/SSL termination reduces certificate management overhead",
       "IAM-integrated: fine-grained access control for listener and pool configuration changes"
     ],
@@ -409,7 +407,7 @@
     "hub": false,
     "status": "ga",
     "docsUrl": "https://cloud.ibm.com/docs/vpc?topic=vpc-block-storage-about",
-    "desc": "Block Storage for VPC delivers SSD-backed, persistent volumes attachable to VSIs as boot disks or secondary data volumes. Four volume profiles cover the most common workload shapes: general-purpose (3 IOPS/GB), 5 IOPS-tier, 10 IOPS-tier, and a fully custom profile allowing up to 48,000 IOPS independent of size. Volumes are stored redundantly across multiple physical disks within a zone. On-demand snapshots are incremental and can be cached in any zone for fast restore. All volumes are encrypted at rest by default; customer-managed root keys are supported via Key Protect or HPCS.",
+    "desc": "Block Storage for VPC delivers SSD-backed, persistent volumes attachable to VSIs as boot disks or secondary data volumes. Four volume profiles cover the most common workload shapes: general-purpose (3 IOPS/GB), 5 IOPS-tier, 10 IOPS-tier, and a custom profile that sets IOPS up to 48,000 within a range based on volume size. An sdp (defined performance) profile, for allowlisted accounts in select regions, sets IOPS up to 64,000 independently of capacity. Volumes are stored redundantly across multiple physical disks within a zone. On-demand snapshots are incremental and can be cached in any zone for fast restore. All volumes are encrypted at rest by default; customer-managed root keys are supported via Key Protect or HPCS.",
     "value": "Replace traditional SAN/LUN infrastructure with high-performance SSD volumes that provision in seconds, snap on-demand, and encrypt automatically — all managed from the same VPC console as your compute.",
     "questions": [
       "What IOPS and throughput do your database or application volumes require at peak?",
@@ -418,7 +416,8 @@
       "How quickly do you need to restore a volume from a snapshot in a DR scenario?"
     ],
     "differentiators": [
-      "Custom IOPS profile: set IOPS independently of volume size, up to 48,000 IOPS",
+      "Custom profile: set IOPS from 100 up to 48,000, within a range that depends on volume size",
+      "sdp profile: set IOPS from 100 to 64,000 independently of capacity (up to 32 TB); available to allowlisted accounts in select regions",
       "Snapshots cached in any zone — faster restores than AWS EBS (which restores from S3)",
       "Consistent customer-managed encryption across block, file, and object via the same Key Protect CRK",
       "Unified VPC management: volumes, snapshots, and backups in the same console as compute"
@@ -699,7 +698,7 @@
     "status": "ga",
     "docsUrl": "https://cloud.ibm.com/docs/transit-gateway?topic=transit-gateway-about",
     "desc": "IBM Cloud Transit Gateway is a fully managed hub-and-spoke network interconnect that connects VPCs, IBM Cloud classic infrastructure, Direct Link connections, VPN gateways, Power Virtual Server workspaces, and GRE tunnels — all within the IBM Cloud private backbone. A single Transit Gateway can span multiple regions (global routing) or be scoped to a single region (local routing). Cross-account network sharing is supported via IAM authorizations. Prefix filtering and route reports give operators fine-grained control and visibility over what routes propagate between connected networks.",
-    "value": "Replace complex point-to-point VPC peering meshes with a single Transit Gateway hub — connect any combination of VPCs, on-premises networks, and classic infrastructure with one managed control plane.",
+    "value": "Connect any combination of VPCs, on-premises networks, and classic infrastructure through a single Transit Gateway hub with one managed control plane.",
     "questions": [
       "How many VPCs do you need to connect, and are they in the same region or across multiple regions?",
       "Do you need connectivity between VPC workloads and IBM Cloud classic infrastructure?",
@@ -707,7 +706,6 @@
       "Do multiple teams or IBM Cloud accounts need network connectivity to shared resources?"
     ],
     "differentiators": [
-      "Single hub replaces O(n²) VPC peering connections — connect 10 VPCs with 1 gateway, not 45 peering pairs",
       "Global routing spans multiple IBM Cloud regions on the private backbone — no public Internet traversal",
       "Cross-account connectivity via IAM authorizations — share network access without sharing credentials",
       "Connects VPCs, classic infrastructure, Direct Link, VPN, PowerVS, and GRE in a single control plane"
@@ -722,7 +720,7 @@
     "hub": false,
     "status": "ga",
     "docsUrl": "https://cloud.ibm.com/docs/dl?topic=dl-dl-about",
-    "desc": "IBM Cloud Direct Link 2.0 provides dedicated, private, high-bandwidth connectivity between customer on-premises data centres and IBM Cloud VPC — bypassing the public Internet entirely. Two offerings cover different needs: Direct Link Dedicated (physical cross-connect, up to 10 Gbps) and Direct Link Connect (virtual connection via a network service provider, up to 5 Gbps). Connecting Direct Link to Transit Gateway extends private connectivity to all VPCs, classic infrastructure, and Power Virtual Server workspaces on that gateway — without separate connections to each.",
+    "desc": "IBM Cloud Direct Link 2.0 provides dedicated, private, high-bandwidth connectivity between customer on-premises data centres and IBM Cloud VPC — bypassing the public Internet entirely. Two offerings cover different needs: Direct Link Dedicated (physical cross-connect, up to 10 Gbps) and Direct Link Connect (virtual connection via a network service provider, up to 5 Gbps). Binding Direct Link to a Transit Gateway reaches the resources connected to that gateway — without separate connections to each.",
     "value": "Replace public Internet VPN tunnels with a dedicated private circuit to IBM Cloud — predictable latency, consistent throughput up to 10 Gbps, and no public Internet exposure for sensitive workloads.",
     "questions": [
       "Do you have latency-sensitive workloads (trading, real-time analytics, SAP) that can't tolerate Internet variability?",
@@ -731,10 +729,11 @@
       "Do you need to connect multiple IBM Cloud services (VPC, classic, PowerVS) from a single on-premises connection?"
     ],
     "differentiators": [
-      "Dedicated private circuit — no public Internet, no shared bandwidth, predictable sub-ms latency",
+      "Direct Link Dedicated: a single-tenant cross-connect to IBM Cloud with deterministic latency (about 1.5 ms in the local area per the docs) and no public Internet path",
       "Up to 10 Gbps (Dedicated) — higher sustained throughput than VPN for large data-transfer workloads",
-      "Connect once to Transit Gateway: one Direct Link reaches all connected VPCs, classic, and PowerVS",
-      "Direct Link Connect uses service provider PoPs — available where physical cross-connects aren't feasible"
+      "Bind a Direct Link to a Transit Gateway to reach the resources connected to that gateway",
+      "Direct Link Connect uses service provider PoPs — available where physical cross-connects aren't feasible",
+      "Direct Link Connect reaches IBM Cloud through a service provider network, so bandwidth is shared"
     ],
     "competitors": ["AWS Direct Connect", "Azure ExpressRoute", "GCP Cloud Interconnect"]
   },
@@ -787,38 +786,13 @@
     "competitors": ["AWS Client VPN", "Azure VPN Gateway (P2S)", "GCP Cloud VPN (client access)"]
   },
   {
-    "id": "vpc_peering",
-    "label": "VPC Peering",
-    "cat": "connectivity",
-    "plays": [5],
-    "hub": false,
-    "status": "ga",
-    "docsUrl": "https://cloud.ibm.com/docs/vpc?topic=vpc-vpc-peering-overview",
-    "desc": "IBM Cloud VPC Peering creates a direct, private network connection between two VPCs — in the same region or across regions — without traffic traversing the public Internet or requiring a Transit Gateway. Peering is non-transitive: traffic flows only between the two directly peered VPCs. It is suited for simple two-VPC connectivity scenarios, such as a shared-services VPC or a development VPC connecting to a production VPC, where the overhead of a Transit Gateway is not justified.",
-    "value": "Connect two VPCs directly with a simple peering relationship — no Transit Gateway required, no public Internet, minimal configuration for straightforward two-VPC topologies.",
-    "questions": [
-      "Do you need to connect just two or three VPCs, or are you building a larger multi-VPC mesh?",
-      "Do you have a shared-services VPC (DNS, Active Directory, monitoring) that other VPCs need to reach?",
-      "Are you looking for the simplest possible way to allow private traffic between two isolated VPCs?",
-      "Do your VPCs have overlapping CIDR ranges that would need to be resolved before peering?"
-    ],
-    "differentiators": [
-      "No Transit Gateway required — the simplest path for two-VPC private connectivity",
-      "Works within a region and across regions on the IBM Cloud private backbone",
-      "Non-transitive by design — traffic only flows between the two peered VPCs, enforcing network isolation",
-      "Low operational overhead: no routing tables to manage beyond the initial peering setup"
-    ],
-    "competitors": ["AWS VPC Peering", "Azure VNet Peering", "GCP VPC Network Peering"]
-  },
-
-  {
     "id": "iam",
     "label": "Identity & Access Management",
     "cat": "platform",
     "plays": [6],
     "hub": false,
     "status": "ga",
-    "docsUrl": "https://cloud.ibm.com/docs/account?topic=account-iamoverview",
+    "docsUrl": "https://cloud.ibm.com/docs/iam?topic=iam-iamoverview",
     "desc": "IBM Cloud Identity and Access Management (IAM) is the central authorization layer for all IBM Cloud resources. It controls who (users, service IDs, trusted profiles, access groups) can do what (platform and service roles) on which resources (by resource type, resource group, or specific CRN). Fine-grained policies govern every API call to VPC, storage, key management, and platform services. IAM also enables service-to-service authorizations — for example, allowing Secrets Manager to read Key Protect keys without storing credentials.",
     "value": "Enforce least-privilege access across every IBM Cloud resource from a single policy engine — no per-service ACLs, no shared credentials, and full audit trail of every authorization decision.",
     "questions": [
@@ -963,8 +937,8 @@
     "hub": false,
     "status": "ga",
     "docsUrl": "https://cloud.ibm.com/docs/backup-recovery?topic=backup-recovery-getting-started-backup-recovery",
-    "desc": "IBM Cloud Backup and Recovery is a fully managed, agent-based backup service for workloads running on IBM Cloud — VPC VSIs, VMware VMs, IKS and ROKS clusters, and databases including Microsoft SQL Server, SAP HANA, IBM Db2, and Oracle. It delivers application-consistent, policy-driven backups (Gold, Silver, Bronze tiers or custom) with flexible scheduling. Recovery options include full, granular file-level, database, and Kubernetes namespace restores to the original or alternate location. All backup data is deduplicated, compressed, and encrypted at rest. BYOK via Key Protect and DataLock (immutable backups) are supported for compliance.",
-    "value": "Protect VSIs, databases, Kubernetes clusters, and VMware VMs from a single managed service — agent-based application-consistent backups with granular recovery, immutable DataLock, and BYOK encryption, all without managing backup infrastructure.",
+    "desc": "IBM Cloud Backup and Recovery is a fully managed, agent-based backup service for workloads running on IBM Cloud — VPC VSIs, VMware VMs, IKS and ROKS clusters, and databases including Microsoft SQL Server, SAP HANA, IBM Db2, and Oracle. It delivers application-consistent, policy-driven backups (Gold, Silver, Bronze tiers or custom) with flexible scheduling. Recovery options include full, granular file-level, database, and Kubernetes namespace restores to the original or alternate location. All backup data is deduplicated, compressed, and encrypted at rest. Backup policies can include DataLock.",
+    "value": "Protect VPC VSIs, VMware, SQL Server, SAP HANA, Db2, and Kubernetes and OpenShift workloads with a managed backup service and policy-based protection, including DataLock.",
     "questions": [
       "How are you protecting workloads that require application-consistent backups — SQL Server, SAP HANA, Oracle?",
       "Do you have a managed backup service today, or are you running your own backup agents and infrastructure?",
@@ -972,10 +946,10 @@
       "Do your compliance requirements mandate immutable, tamper-proof backup retention (DataLock)?"
     ],
     "differentiators": [
-      "Application-consistent: automatic log backups and quiescing for SQL Server, SAP HANA, and Db2 — not just crash-consistent snapshots",
-      "DataLock: immutable backups that cannot be deleted or modified — satisfies compliance requirements for tamper-proof retention",
-      "Kubernetes-native: backup and restore individual namespaces or entire IKS/ROKS clusters with granular recovery",
-      "Fully managed: IBM manages the backup infrastructure — no agents to patch, no backup servers to maintain"
+      "Supports SQL Server, SAP HANA, and Db2 workloads",
+      "DataLock: backup policies can include a DataLock period (the Bronze example policy uses 90 days)",
+      "Kubernetes and OpenShift: supported for VPC",
+      "Managed service: IBM runs the backup service; you install a backup agent on each protected VSI and set up a Data Source Connector"
     ],
     "competitors": ["AWS Backup (with application plugins)", "Azure Backup", "Veeam on IBM Cloud", "Commvault"]
   },
@@ -1014,10 +988,10 @@
     "status": "ga",
     "docsUrl": "https://cloud.ibm.com/docs/vpc?topic=vpc-private-path-service-intro",
     "desc": "IBM Cloud Private Path services provide private, directional connectivity between a service provider's VPC and one or more consumer VPCs — across accounts, regions, or on-premises environments — without traffic ever traversing the public Internet. A provider deploys a Private Path network load balancer (PPNLB) behind their service; consumers connect via a VPE gateway they provision in their own VPC. The provider controls access through per-consumer approval policies (auto-approve, deny, or review). The PPNLB scales horizontally for fault tolerance and can serve millions of requests per second across hundreds of pool members. Use cases include ISV SaaS providers exposing services to customer VPCs, IBM Cloud services connecting to provider VPCs (e.g., Code Engine to a backend), and on-premises services exposed via an ALB + Direct Link behind the PPNLB.",
-    "value": "Expose your service to specific consumer VPCs and accounts privately — without peering, without giving consumers access to your entire VPC, and without any traffic on the public Internet. IBM's answer to AWS PrivateLink.",
+    "value": "Expose your service to specific consumer VPCs and accounts privately — without giving consumers access to your entire VPC, and without any traffic on the public Internet. IBM's answer to AWS PrivateLink.",
     "questions": [
       "Do you provide a SaaS or shared service that needs to be consumed privately by customers in their own VPCs or accounts?",
-      "Are you looking for a way to share a service with another team or account without full VPC peering?",
+      "Are you looking for a way to share a service with another team or account without giving them access to your whole VPC?",
       "Do you need to expose an on-premises service privately to IBM Cloud consumers via Direct Link?",
       "Are IBM Cloud services (Code Engine, MQ as a Service) calling into your VPC, and do you need to control that access?"
     ],

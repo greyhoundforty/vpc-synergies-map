@@ -164,7 +164,6 @@ const NET_ICONS = {
   direct_link:          '<path d="M32,11h-3V5c0-1.1-.9-2-2-2H13c-1.1,0-2,.9-2,2v4h2V5h14v14H13v-4h-2v4c0,1.1.9,2,2,2h14c1.1,0,2-.9,2-2v-6h3V11Z"/><path d="M21,17v-4c0-1.1-.9-2-2-2H5c-1.1,0-2,.9-2,2v6H0v2h3v6c0,1.1.9,2,2,2h14c1.1,0,2-.9,2-2v-4h-2v4H5V13h14v4h2Z"/>',
   vpn_s2s:              '<path d="M16,29c-.373,0-.7151-.2076-.8872-.5386l-2.0801-4,1.7744-.9229,1.1929,2.2939,4.3127-8.2938,1.7744.9226-5.2,10c-.1721.3311-.5142.5387-.8872.5387Z"/><path d="M11,15.2783v-2.2783c0-2.2056-1.7944-4-4-4s-4,1.7944-4,4v2.2783c-.595.3467-1,.9849-1,1.7217v5c0,1.1025.897,2,2,2h6c1.103,0,2-.8975,2-2v-5c0-.7368-.405-1.375-1-1.7217Zm-4-4.2783c1.103,0,2,.8975,2,2v2H5v-2c0-1.1025.897-2,2-2Zm3,11H4v-5h6v5Z"/><path d="M29,5h-4c-1.654,0-3,1.346-3,3v2h-1v8h9V10h-1v-2c0-.552.449-1,1-1h4V5Zm-5,5v-2c0-.552.449-1,1-1s1,.449,1,1v2h-2Zm3,5h-5v-3h5v3Z"/>',
   vpn_c2s:              '<path d="M16,2C8.3,2,2,8.3,2,16s6.3,14,14,14h1V2h-1ZM15,4v11h-5c.2-4.2,1.9-8.1,4.8-10.9h.2v-.1ZM15,17v11h-.2c-2.9-2.8-4.6-6.7-4.8-10.9h5v-.1ZM11.5,4.9c-2.1,2.9-3.3,6.4-3.5,10.1h-4c.4-4.6,3.4-8.5,7.5-10.1ZM4,17h4c.2,3.7,1.4,7.2,3.5,10.1-4.1-1.7-7.1-5.5-7.5-10.1ZM29,23h-1v-2c0-1.7-1.3-3-3-3s-3,1.3-3,3v2h-1c-.6,0-1,.4-1,1v5c0,.6.4,1,1,1h8c.6,0,1-.4,1-1v-5c0-.6-.4-1-1-1ZM24,21c0-.6.4-1,1-1s1,.4,1,1v2h-2v-2ZM28,28h-6v-3h6v3ZM25,8c1.7,0,3-1.3,3-3s-1.3-3-3-3-3,1.3-3,3,1.3,3,3,3ZM25,4c.6,0,1,.4,1,1s-.4,1-1,1-1-.4-1-1,.4-1,1-1ZM25,14c.6,0,1,.4,1,1s-.4,1-1,1-1-.4-1-1,.4-1,1-1ZM25,10c.6,0,1,.4,1,1s-.4,1-1,1-1-.4-1-1,.4-1,1-1Z"/>',
-  vpc_peering:          '<path d="M23.4141,22,10,8.5859V2H2v8H8.5859L22,23.4141V30h8V22ZM8,8H4V4H8ZM28,28H24V24h4Z"/><path d="M30,6a3.9915,3.9915,0,0,0-7.8579-1H13V7h9.1421A3.9945,3.9945,0,0,0,25,9.8579V19h2V9.8579A3.9962,3.9962,0,0,0,30,6ZM26,8a2,2,0,1,1,2-2A2.0023,2.0023,0,0,1,26,8Z"/>',
   floating_ip:          '<path d="M25,11a5.0083,5.0083,0,0,0-4.8989,4H11.8989a5,5,0,1,0,0,2h8.2022A5,5,0,1,0,25,11Zm0,8a3,3,0,1,1,3-3A3.0033,3.0033,0,0,1,25,19Z"/><circle cx="7" cy="16" r="3"/>',
   public_address_ranges:'<path d="M22.5,13c-4.7,0-8.5,3.8-8.5,8.5s3.8,8.5,8.5,8.5,8.5-3.8,8.5-8.5-3.8-8.5-8.5-8.5Zm6.5,8H26c0-2-.3-4-.9-5.5,2.1,1.5,3.7,3.5,3.9,5.5Zm-6.5,7c0,0,0,0,0,0-.4-.2-1.3-1.8-1.5-5h2.9c-.2,3.2-1,4.8-1.4,5Zm-1.5-7c.1-3.8,1.1-5.8,1.4-6,0,0,0,0,0,0,.4.2,1.4,2.2,1.5,6h-2.9Zm-1.1-5.5c-.6,1.5-.8,3.5-.9,5.5h-3c.2-2.5,1.8-4.5,3.9-5.5Zm-3.9,7.5h3c.1,1.6.4,3.2.9,4.5-2-.8-3.4-2.5-3.9-4.5Zm8.5,4.5c.5-1.3.8-2.8.9-4.5h2.9c-.6,2-2,3.7-3.8,4.5Z"/><path d="M25.8,10c-.9-4.6-5-8-9.8-8-4.8,0-8.9,3.4-9.8,8.1-3.5.7-6.2,3.7-6.2,7.4,0,4.1,3.4,7.5,7.5,7.5H11v-2h-3.5c-3,0-5.5-2.5-5.5-5.5,0-2.9,2.2-5.3,5.1-5.5l.9-.1.1-.9c.5-4,3.9-7.1,8-7.1,3.7,0,6.8,2.6,7.7,6h2.1Z"/>',
   nlb:                  '<path d="M8,30H2V24H8ZM4,28H6V26H4Z"/><path d="M19,30H13V24h6Zm-4-2h2V26H15Z"/><path d="M30,30H24V24h6Zm-4-2h2V26H26Z"/><path d="M25,22H7v-4H9V20h14V18h2v4Z"/><path d="M17,18H15V8H7V6H25V8H17Z"/><path d="M4,8H2V2H8V4H4Z"/><path d="M30,8H26V6H28V4H24V2H30Z"/><path d="M8,4H16V6H8z"/>',
@@ -241,7 +240,6 @@ const ARCH_REGISTRY = {
       { id: 'direct_link', icon: 'direct_link', label: 'Direct Link 2.0', color: '#0072c3', type: 'Private Dedicated', desc: 'Dedicated 50 Mbps–100 Gbps private connection bypassing public Internet' },
       { id: 'vpn_s2s', icon: 'vpn_s2s', label: 'Site-to-Site VPN', color: '#da1e28', type: 'IPsec / Secure', desc: 'Encrypted IPsec tunnels over Internet or Direct Link backup' },
       { id: 'vpn_c2s', icon: 'vpn_c2s', label: 'Client-to-Site VPN', color: '#da1e28', type: 'TLS / OpenVPN', desc: 'High-availability OpenVPN gateway for enterprise operators and admins' },
-      { id: 'vpc_peering', icon: 'vpc_peering', label: 'VPC Peering', color: '#007d79', type: 'Backbone Peering', desc: 'Direct non-transitive VPC routing on IBM Cloud global backbone' }
     ],
     zone: {
       name: 'Zone 1',
@@ -701,11 +699,6 @@ const NET_NODES = [
     sub: 'OpenVPN client-to-site · remote users / branch',
     color: 'var(--play-3)',
   },
-  {
-    id: 'vpc_peering', row: 2,
-    sub: 'Direct VPC-to-VPC · no Transit Gateway required',
-    color: 'var(--play-3)',
-  },
 
   // ── Row 2 — Entry Mechanism (public side) ────────────────────────────────
   {
@@ -785,7 +778,6 @@ const NET_EDGES = [
   { from: '_intent_secure',  to: 'direct_link'          },
   { from: '_intent_secure',  to: 'vpn_s2s'              },
   { from: '_intent_secure',  to: 'vpn_c2s'              },
-  { from: '_intent_secure',  to: 'vpc_peering'          },
 
   // public intent → entry mechanisms
   { from: '_intent_public',  to: 'floating_ip'          },
@@ -798,7 +790,6 @@ const NET_EDGES = [
   { from: 'direct_link',          to: 'transit_gateway' },
   { from: 'vpn_s2s',              to: 'transit_gateway' },
   { from: 'vpn_c2s',              to: 'transit_gateway' },
-  { from: 'vpc_peering',          to: 'subnets'         },
   { from: 'floating_ip',          to: 'subnets'         },
   { from: 'public_address_ranges',to: 'subnets'         },
   { from: 'nlb',                  to: 'subnets'         },
