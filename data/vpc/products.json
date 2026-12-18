@@ -139,7 +139,7 @@
     ],
     "differentiators": [
       "Single instance template ensures configuration consistency across the entire fleet",
-      "VPC-wide networking — all group members share routing and security groups with zero extra config",
+      "Create an instance group from an instance template with a membership count of 0 to 1000; attach a load balancer (membership limited to 50).",
       "Bulk provisioning via CLI reduces dozens of API calls to a single command",
       "Native integration with IBM Cloud Load Balancer for automatic pool registration"
     ],
@@ -257,7 +257,7 @@
       "A public gateway provides source NAT (SNAT) for a whole subnet; many instances share one public IP for outbound-only access.",
       "Outbound-only by design: instances remain unreachable from the Internet",
       "One public gateway is allowed per zone in a VPC and can be attached to multiple subnets in that zone.",
-      "Compatible with Direct Link and VPN Gateway for hybrid egress routing"
+      "One public gateway per zone serves every subnet attached to it, for the same cost as one floating IP address."
     ],
     "competitors": ["AWS NAT Gateway", "Azure Virtual Network NAT", "GCP Cloud NAT"]
   },
@@ -635,8 +635,7 @@
     "differentiators": [
       "Four-level granularity (VPC / subnet / instance / interface) — target exactly the traffic you need to log",
       "Out-of-band collection: zero impact on network latency or throughput",
-      "Writes directly to COS for durable, cost-effective long-term retention",
-      "Integrates with IBM Cloud Security and Compliance Center for automated compliance policy checks"
+      "Writes directly to COS for durable, cost-effective long-term retention"
     ],
     "competitors": ["AWS VPC Flow Logs", "Azure Virtual Network Flow Logs", "GCP VPC Flow Logs"]
   },
@@ -817,8 +816,8 @@
     "hub": false,
     "status": "ga",
     "docsUrl": "https://cloud.ibm.com/docs/atracker?topic=atracker-getting-started",
-    "desc": "IBM Cloud Activity Tracker Event Routing is an account-level platform service that captures every API call and state change across IBM Cloud services — including all VPC resource operations — and routes those audit events to destinations of your choice (IBM Cloud Logs, Cloud Object Storage, or Event Streams). It provides the tamper-proof audit trail required for regulatory compliance: who did what, when, from where, and whether it succeeded. Events are emitted automatically by all IBM Cloud services without instrumentation.",
-    "value": "Get a tamper-proof, automatic audit trail of every IBM Cloud API action — no agents to deploy, no services to instrument — and route events to your SIEM or long-term archive in real time.",
+    "desc": "IBM Cloud Activity Tracker Event Routing is an account-level platform service that routes auditing events from IBM Cloud services that generate them, in CADF format, to targets you configure (IBM Cloud Logs, Cloud Object Storage, or Event Streams). It provides an audit trail for regulatory compliance: who did what, when, from where, and whether it succeeded. You configure the targets and routes; services that generate events send them to Event Routing.",
+    "value": "Route IBM Cloud auditing events, in CADF format, to Cloud Logs, Object Storage or Event Streams, which can feed a SIEM.",
     "questions": [
       "How do you currently capture and retain audit logs of privileged actions on cloud infrastructure?",
       "Do your compliance frameworks (PCI-DSS, SOC 2, ISO 27001) require immutable records of all administrative actions?",
@@ -828,8 +827,7 @@
     "differentiators": [
       "Management events are enabled by default in all IBM Cloud accounts for services that generate them; data events for high-volume services such as Object Storage, App ID and Cloudant require opt-in. Configure a target and route once at the account level to collect them.",
       "Flexible routing: send events to IBM Cloud Logs, COS (long-term archive), or Event Streams (SIEM feed) simultaneously",
-      "Account-level scope: captures events across all regions and services from a single configuration",
-      "Immutable events: routing destinations are tamper-proof — evidence survives even if source resources are deleted"
+      "Account-level scope: captures events across all regions and services from a single configuration"
     ],
     "competitors": ["AWS CloudTrail", "Azure Monitor Activity Log", "GCP Cloud Audit Logs"]
   },
@@ -852,7 +850,7 @@
     "differentiators": [
       "Pre-built IBM dashboards for VPC virtual servers, Load Balancers, VPN, Flow Logs, resource quotas and File Storage for VPC.",
       "Deep Kubernetes observability: cluster, node, namespace, pod, and container metrics out of the box",
-      "Sysdig-compatible: existing Sysdig dashboards, alerts, and integrations work natively",
+      "Collects metrics from Prometheus, JMX, StatsD, Kubernetes and other application stacks.",
       "Metrics are retained under a roll-up policy: 10-second resolution for 4 hours, 1-minute for 2 days, 10-minute for 2 weeks, 1-hour for 2 months and 1-day for 15 months, supporting trend analysis and capacity planning."
     ],
     "competitors": ["AWS CloudWatch", "Azure Monitor", "GCP Cloud Monitoring / Datadog"]
@@ -865,8 +863,8 @@
     "hub": false,
     "status": "ga",
     "docsUrl": "https://cloud.ibm.com/docs/cloud-logs?topic=cloud-logs-getting-started",
-    "desc": "IBM Cloud Logs is the unified observability logging service that consolidates application logs, platform logs, and audit events (from Activity Tracker Event Routing) into a single platform. Built on an OpenSearch-compatible engine with an AI-assisted query interface, it provides full-text search, structured log parsing, alerting, and long-term archival to Cloud Object Storage. IBM Cloud Logs replaces the deprecated IBM Log Analysis and IBM Cloud Activity Tracker services, and is the recommended destination for all IBM Cloud audit and application log data.",
-    "value": "Unify application logs and audit events in one platform — search, alert, and archive everything from VPC workloads and IBM Cloud services without managing log infrastructure.",
+    "desc": "IBM Cloud Logs is the unified observability logging service that consolidates application logs, platform logs, and audit events (from Activity Tracker Event Routing) into a single platform. It provides full-text search, structured log parsing, alerting, and long-term archival to Cloud Object Storage. IBM Cloud Logs replaces the deprecated IBM Log Analysis and IBM Cloud Activity Tracker services, and is the recommended destination for all IBM Cloud audit and application log data.",
+    "value": "Unify application logs, platform logs and audit events in one service: search, alert, and archive to your own Object Storage buckets.",
     "questions": [
       "Where do application logs from your VPC workloads go today — are they centralised and searchable?",
       "Do you need to correlate application errors with IBM Cloud audit events and infrastructure metrics in one tool?",
@@ -876,7 +874,6 @@
     "differentiators": [
       "Unified platform: application logs and IBM Cloud audit events in a single service — replaces Log Analysis + Activity Tracker",
       "Anomaly detection alerts use AI algorithms to analyze incoming logs and predict their expected behavior, helping teams spot abnormal situations sooner.",
-      "OpenSearch-compatible: existing dashboards, Kibana queries, and integrations work natively",
       "Archive logs to your own Cloud Object Storage buckets for long-term storage and search, and keep them for as long as you need. Object Storage is billed separately from per-GB Cloud Logs ingestion, and the Store and search tier is the lowest-cost processing tier."
     ],
     "competitors": ["AWS CloudWatch Logs", "Azure Log Analytics (Monitor)", "GCP Cloud Logging / Elastic"]
