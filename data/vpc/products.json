@@ -570,13 +570,13 @@
   },
   {
     "id": "scc",
-    "label": "Security & Compliance Center",
+    "label": "Security and Compliance Center Workload Protection",
     "cat": "security",
     "plays": [4],
     "hub": false,
     "status": "ga",
     "docsUrl": "https://cloud.ibm.com/docs/workload-protection?topic=workload-protection-about",
-    "desc": "IBM Cloud Security and Compliance Center (SCC) is a unified cloud-native application protection platform (CNAPP) providing continuous security posture management, policy-as-code enforcement, and audit-ready compliance reporting across IBM Cloud environments. It aggregates findings from IBM services and applies built-in policy libraries mapped to standards including ISO 27001, SOC 2, PCI-DSS, GDPR, and HIPAA. Automated remediation workflows and immutable audit trails via Activity Tracker reduce the manual effort of periodic compliance assessments.",
+    "desc": "IBM Cloud Security and Compliance Center Workload Protection (SCC Workload Protection) is the successor to the original Security and Compliance Center. It is a unified cloud-native application protection platform (CNAPP) providing continuous security posture management, policy-as-code enforcement, and audit-ready compliance reporting across IBM Cloud environments. It aggregates findings from IBM services and applies built-in policy libraries mapped to standards including ISO 27001, SOC 2, PCI-DSS, GDPR, and HIPAA. Automated remediation workflows and audit trails via Activity Tracker reduce the manual effort of periodic compliance assessments.",
     "value": "Automate compliance posture management with daily automated checks (and optional near real-time CSPM) against predefined policies such as PCI DSS, HIPAA, SOC 2 and the IBM Cloud Framework for Financial Services, with audit-ready compliance reports available from the UI or API.",
     "questions": [
       "How do you currently assess and report on compliance against frameworks like PCI-DSS, ISO 27001, or HIPAA?",
